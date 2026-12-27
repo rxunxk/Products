@@ -75,9 +75,9 @@
                     </Input>
                     <core:Title text="{i18n>dates}" />
                     <Label text="{i18n>releaseDate}" />
-                    <DatePicker id="idReleaseDate" dateValue="{input>/DiscontinuedDate}" />
+                    <DatePicker id="idReleaseDate" dateValue="{input>/ReleaseDate}" />
                     <Label text="{i18n>disocntinuedDate}" />
-                    <DatePicker id="idDiscontinuedDate" dateValue="{input>/ReleaseDate}"/>
+                    <DatePicker id="idDiscontinuedDate" dateValue="{input>/DiscontinuedDate}"/>
                 </form:content>
             </form:SimpleForm>
         </content>

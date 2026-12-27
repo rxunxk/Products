@@ -17,6 +17,7 @@
                     class="sapUiSmallMarginTop listWithSmallerTitle"
                     mode="Delete"
                     delete="onPressDelete"
+                    items="{product>/items}"
                 >
                     <headerToolbar>
                         <Toolbar>
@@ -28,6 +29,27 @@
                             />
                         </Toolbar>
                     </headerToolbar>
+                    <items>
+                        <ObjectListItem 
+                            title="{product>Name}"
+                            number="{product>Price}"
+                            numberUnit="{product>Currency}"
+                        >
+                            <attributes>
+                                <ObjectAttribute 
+                                    title="{i18n>category}"
+                                    text="{product>Category}"
+                                ></ObjectAttribute>
+                                <ObjectAttribute 
+                                    title="{i18n>releaseDate}"
+                                    text="{product>ReleaseDate}"
+                                ></ObjectAttribute>
+                            </attributes>
+                            <firstStatus>
+                                <ObjectStatus text="{product>DiscontinuedDate}"></ObjectStatus>
+                            </firstStatus>
+                        </ObjectListItem>
+                    </items>
                 </List>
             </Page>
         </App>
