@@ -31,26 +31,28 @@ sap.ui.define(
           .byId("idDiscontinuedDate")
           .getDateValue();
 
+        const oData = this.getView().getModel("input").getData();
+
         this.getView()
           .byId("idProductList")
           .addItem(
             new ObjectListItem({
-              title: sProductName,
-              number: sPrice,
+              title: oData.Name,
+              number: oData.Price,
               numberUnit: "INR",
               attributes: [
                 new ObjectAttribute({
                   title: "Category",
-                  text: oCategory.getText(),
+                  text: oData.Category,
                 }),
                 new ObjectAttribute({
                   title: "Release Date",
-                  text: dReleaseDate,
+                  text: oData.ReleaseDate,
                 }),
               ],
               firstStatus: new ObjectStatus({
-                text: this._getAvailabilityText(dDiscontinuedDate),
-                state: this._getAvailabilityState(dDiscontinuedDate),
+                text: this._getAvailabilityText(oData.DiscontinuedDate),
+                state: this._getAvailabilityState(oData.DiscontinuedDate),
               }),
             }),
           );

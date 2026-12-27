@@ -31,6 +31,7 @@
                         id="idProductName"
                         maxLength="40"
                         value="{input>/Name}"
+                        valueLiveUpdate="true"
                     />
                     <Label text="{i18n>category}" />
                     <ComboBox
@@ -62,6 +63,7 @@
                         id="idPrice"
                         type="Number"
                         value="{input>/Price}"
+                        valueLiveUpdate="true"
                     />
                     <Input
                         value="INR"
