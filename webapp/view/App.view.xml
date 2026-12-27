@@ -32,7 +32,13 @@
                     <items>
                         <ObjectListItem 
                             title="{product>Name}"
-                            number="{product>Price}"
+                            number="{
+                                parts:['product>Price', 'product>Currency'],
+                                type: 'sap.ui.model.type.Currency',
+                                formatOptions: {
+                                    showMeasure: false
+                                } 
+                            }"
                             numberUnit="{product>Currency}"
                         >
                             <attributes>
@@ -42,11 +48,28 @@
                                 ></ObjectAttribute>
                                 <ObjectAttribute 
                                     title="{i18n>releaseDate}"
-                                    text="{product>ReleaseDate}"
+                                    text="{
+                                        path:'product>ReleaseDate',
+                                        type:'sap.ui.model.type.Date',
+                                        formatOptions: {
+                                            source: { pattern: 'yyyy-MM-ddTHH:mm:ss:SSSX' },
+                                            style: 'long'
+                                        }
+                                        
+                                    }"
                                 ></ObjectAttribute>
                             </attributes>
                             <firstStatus>
-                                <ObjectStatus text="{product>DiscontinuedDate}"></ObjectStatus>
+                                <ObjectStatus 
+                                    text="{
+                                        path: 'product>DiscontinuedDate',
+                                        formatter: '.formatter.formatAvailabilityText'
+                                    }"
+                                    state="{
+                                        path: 'product>DiscontinuedDate',
+                                        formatter: '.formatter.formatAvailabilityState'
+                                    }"
+                                ></ObjectStatus>
                             </firstStatus>
                         </ObjectListItem>
                     </items>

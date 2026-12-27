@@ -3,17 +3,22 @@ sap.ui.define(
     "sap/ui/core/mvc/Controller",
     "sap/ui/core/library",
     "sap/ui/core/Fragment",
-    "com/raunak/products/model/models"
+    "com/raunak/products/model/models",
+    "com/raunak/products/model/formatter"
   ],
   function (
     Controller,
     coreLibrary,
     Fragment,
-    models
+    models,
+    formatter
   ) {
     "use strict";
 
     return Controller.extend("com.raunak.products.controller.App", {
+
+      formatter: formatter,
+
       onPressCreateNewProduct: function (oEvent) {
         const oData = this.getView().getModel("input").getData();
         
@@ -43,16 +48,6 @@ sap.ui.define(
         oProductModel.getData().items.splice(iIndex, 1);
 
         oProductModel.refresh();
-      },
-
-      _getAvailabilityText: function (dDiscontinuedDate) {
-        return dDiscontinuedDate > new Date() ? "Available" : "Not Available";
-      },
-
-      _getAvailabilityState: function (dDiscontinuedDate) {
-        return dDiscontinuedDate > new Date()
-          ? coreLibrary.ValueState.Success
-          : coreLibrary.ValueState.Error;
       },
 
       onPressAddNewProduct: function () {
