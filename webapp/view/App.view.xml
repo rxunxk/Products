@@ -30,7 +30,7 @@
                         </Toolbar>
                     </headerToolbar>
                     <items>
-                        <ObjectListItem 
+                        <ObjectListItem
                             title="{product>Name}"
                             number="{
                                 parts:['product>Price', 'product>Currency'],
@@ -40,13 +40,14 @@
                                 } 
                             }"
                             numberUnit="{product>Currency}"
+                            numberState="{= ${product>Price} > 20 ? 'Warning' : 'None'}"
                         >
                             <attributes>
-                                <ObjectAttribute 
+                                <ObjectAttribute
                                     title="{i18n>category}"
                                     text="{product>Category}"
-                                ></ObjectAttribute>
-                                <ObjectAttribute 
+                                />
+                                <ObjectAttribute
                                     title="{i18n>releaseDate}"
                                     text="{
                                         path:'product>ReleaseDate',
@@ -57,10 +58,14 @@
                                         }
                                         
                                     }"
-                                ></ObjectAttribute>
+                                />
+                                <ObjectAttribute
+                                    title="{i18n>dimension}"
+                                    text="{product>Height} x {product>Width} x {product>Depth} cm"
+                                />
                             </attributes>
                             <firstStatus>
-                                <ObjectStatus 
+                                <ObjectStatus
                                     text="{
                                         path: 'product>DiscontinuedDate',
                                         formatter: '.formatter.formatAvailabilityText'
@@ -69,7 +74,7 @@
                                         path: 'product>DiscontinuedDate',
                                         formatter: '.formatter.formatAvailabilityState'
                                     }"
-                                ></ObjectStatus>
+                                />
                             </firstStatus>
                         </ObjectListItem>
                     </items>
