@@ -4,27 +4,21 @@ sap.ui.define(
     "sap/ui/core/library",
     "sap/ui/core/Fragment",
     "com/raunak/products/model/models",
-    "com/raunak/products/model/formatter"
+    "com/raunak/products/model/formatter",
+    "sap/ui/model/Sorter",
   ],
-  function (
-    Controller,
-    coreLibrary,
-    Fragment,
-    models,
-    formatter
-  ) {
+  function (Controller, coreLibrary, Fragment, models, formatter, Sorter) {
     "use strict";
 
     return Controller.extend("com.raunak.products.controller.App", {
-
       formatter: formatter,
 
       onPressCreateNewProduct: function (oEvent) {
         const oData = this.getView().getModel("input").getData();
-        
+
         const productModel = this.getView().getModel("product");
 
-        if(!this._validate()) return;
+        if (!this._validate()) return;
 
         productModel.getData().items.push({
           Name: oData.Name,
@@ -32,7 +26,7 @@ sap.ui.define(
           Price: oData.Price,
           Currency: "INR",
           ReleaseDate: oData.ReleaseDate,
-          DiscontinuedDate: oData.DiscontinuedDate
+          DiscontinuedDate: oData.DiscontinuedDate,
         });
 
         productModel.refresh();
@@ -46,7 +40,11 @@ sap.ui.define(
         // this.getView().byId("idProductList").removeItem(oItem);
 
         const oProductModel = this.getView().getModel("product");
-        const iIndex = oItem.getBindingContext("product").getPath().split("/").pop();
+        const iIndex = oItem
+          .getBindingContext("product")
+          .getPath()
+          .split("/")
+          .pop();
         oProductModel.getData().items.splice(iIndex, 1);
 
         oProductModel.refresh();
@@ -72,12 +70,47 @@ sap.ui.define(
         this._createNewProductDialog.close();
       },
 
-      onProductDialogClose: function () {
-        this.getOwnerComponent().setModel(models.createNewInputModel(), "input");
-        this.getOwnerComponent().setModel(models.createValidationModel(), "input");
+      onSortButtonPressed: function () {
+        if (this._oSortDialog) {
+          this._oSortDialog.open();
+        } else {
+          Fragment.load({
+            id: this.getView().getId(),
+            name: "com.raunak.products.view.fragments.SortDialog",
+            controller: this,
+          }).then((oDialog) => {
+            this._oSortDialog = oDialog;
+            this.getView().addDependent(oDialog);
+            oDialog.open();
+          });
+        }
       },
 
-      _validate: function (){
+      onSortDialogConfirm: function (oEvent) {
+        const oBinding = this.getView()
+          .byId("idProductList")
+          .getBinding("items");
+
+        const oSortItem = oEvent.getParameter("sortItem");
+        const bDescending = oEvent.getParameter("sortDescending");
+
+        oBinding.sort(
+          oSortItem ? [new Sorter(oSortItem.getKey(), bDescending)] : [],
+        );
+      },
+
+      onProductDialogClose: function () {
+        this.getOwnerComponent().setModel(
+          models.createNewInputModel(),
+          "input",
+        );
+        this.getOwnerComponent().setModel(
+          models.createValidationModel(),
+          "input",
+        );
+      },
+
+      _validate: function () {
         const oInputModel = this.getView().getModel("input").getData();
         const oValidateModel = this.getView().getModel("valid");
 
@@ -87,7 +120,7 @@ sap.ui.define(
         oValidateModel.setProperty("/ReleaseDate", !!oInputModel.ReleaseDate);
 
         return !Object.values(oValidateModel.getData()).includes(false);
-      }
+      },
     });
   },
 );

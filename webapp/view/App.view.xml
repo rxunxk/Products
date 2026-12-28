@@ -27,6 +27,10 @@
                                 icon="sap-icon://add"
                                 press="onPressAddNewProduct"
                             />
+                            <Button 
+                                icon="sap-icon://sort"
+                                press="onSortButtonPressed"
+                            ></Button>
                         </Toolbar>
                     </headerToolbar>
                     <items>
