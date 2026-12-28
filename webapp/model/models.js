@@ -31,6 +31,16 @@ sap.ui.define(
           DiscontinuedDate: null,
         }).setDefaultBindingMode(BindingMode.TwoWay);
       },
+
+      createValidationModel() {
+        return new JSONModel({
+          Name: true,
+          Category: true,
+          Price: true,
+          ReleaseDate: true,
+          DiscontinuedDate: true,
+        }).setDefaultBindingMode(BindingMode.TwoWay);
+      }
     };
   },
 );

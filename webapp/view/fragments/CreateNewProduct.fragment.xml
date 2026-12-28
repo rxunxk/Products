@@ -26,18 +26,26 @@
             >
                 <form:content>
                     <core:Title text="{i18n>productDetails}" />
-                    <Label text="{i18n>productName}" />
+                    <Label
+                        required="true"
+                        text="{i18n>productName}"
+                    />
                     <Input
                         id="idProductName"
                         maxLength="40"
                         value="{input>/Name}"
                         valueLiveUpdate="true"
+                        valueState="{= ${valid>/Name} ? 'None' : 'Error'}"
                     />
-                    <Label text="{i18n>category}" />
+                    <Label
+                        required="true"
+                        text="{i18n>category}"
+                    />
                     <ComboBox
                         id="idCategory"
                         placeholder="{i1n8>category}"
                         selectedKey="{input>/Category}"
+                        valueState="{= ${valid>/Category} ? 'None' : 'Error'}"
                     >
                         <items>
                             <core:Item
@@ -58,12 +66,16 @@
                             />
                         </items>
                     </ComboBox>
-                    <Label text="{i18n>price}" />
+                    <Label
+                        required="true"
+                        text="{i18n>price}"
+                    />
                     <Input
                         id="idPrice"
                         type="Number"
                         value="{input>/Price}"
                         valueLiveUpdate="true"
+                        valueState="{= ${valid>/Price} ? 'None' : 'Error'}"
                     />
                     <Input
                         value="INR"
@@ -74,10 +86,20 @@
                         </layoutData>
                     </Input>
                     <core:Title text="{i18n>dates}" />
-                    <Label text="{i18n>releaseDate}" />
-                    <DatePicker id="idReleaseDate" dateValue="{input>/ReleaseDate}" />
+                    <Label
+                        required="true"
+                        text="{i18n>releaseDate}"
+                    />
+                    <DatePicker
+                        id="idReleaseDate"
+                        dateValue="{input>/ReleaseDate}"
+                        valueState="{= ${valid>/ReleaseDate} ? 'None' : 'Error'}"
+                    />
                     <Label text="{i18n>disocntinuedDate}" />
-                    <DatePicker id="idDiscontinuedDate" dateValue="{input>/DiscontinuedDate}"/>
+                    <DatePicker
+                        id="idDiscontinuedDate"
+                        dateValue="{input>/DiscontinuedDate}"
+                    />
                 </form:content>
             </form:SimpleForm>
         </content>

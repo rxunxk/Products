@@ -24,6 +24,8 @@ sap.ui.define(
         
         const productModel = this.getView().getModel("product");
 
+        if(!this._validate()) return;
+
         productModel.getData().items.push({
           Name: oData.Name,
           Category: oData.Category,
@@ -71,7 +73,20 @@ sap.ui.define(
       },
 
       onProductDialogClose: function () {
-        this.getOwnerComponent().setModel(models.createNewInputModel(), "input")
+        this.getOwnerComponent().setModel(models.createNewInputModel(), "input");
+        this.getOwnerComponent().setModel(models.createValidationModel(), "input");
+      },
+
+      _validate: function (){
+        const oInputModel = this.getView().getModel("input").getData();
+        const oValidateModel = this.getView().getModel("valid");
+
+        oValidateModel.setProperty("/Name", !!oInputModel.Name);
+        oValidateModel.setProperty("/Category", !!oInputModel.Category);
+        oValidateModel.setProperty("/Price", !!oInputModel.Price);
+        oValidateModel.setProperty("/ReleaseDate", !!oInputModel.ReleaseDate);
+
+        return !Object.values(oValidateModel.getData()).includes(false);
       }
     });
   },
