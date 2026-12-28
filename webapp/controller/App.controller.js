@@ -99,6 +99,36 @@ sap.ui.define(
         );
       },
 
+      onGroupButtonPressed: function () {
+        if (this._oGroupDialog) {
+          this._oGroupDialog.open();
+        } else {
+          Fragment.load({
+            id: this.getView().getId(),
+            name: "com.raunak.products.view.fragments.GroupDialog",
+            controller: this,
+          }).then((oDialog) => {
+            this._oGroupDialog = oDialog;
+            this.getView().addDependent(oDialog);
+            oDialog.open();
+          });
+        }
+      },
+
+      onGroupDialogConfirm: function (oEvent) {
+        const oGroupItem = oEvent.getParameter("groupItem");
+        const bDescending = oEvent.getParameter("groupDescending");
+
+        this.getView()
+          .byId("idProductList")
+          .getBinding("items")
+          .sort(
+            oGroupItem
+              ? [new Sorter(oGroupItem.getKey(), bDescending, true)]
+              : [],
+          );
+      },
+
       onProductDialogClose: function () {
         this.getOwnerComponent().setModel(
           models.createNewInputModel(),
