@@ -6,8 +6,9 @@ sap.ui.define(
     "com/raunak/products/model/models",
     "com/raunak/products/model/formatter",
     "sap/ui/model/Sorter",
+    "sap/ui/model/Filter"
   ],
-  function (Controller, coreLibrary, Fragment, models, formatter, Sorter) {
+  function (Controller, coreLibrary, Fragment, models, formatter, Sorter, Filter) {
     "use strict";
 
     return Controller.extend("com.raunak.products.controller.App", {
@@ -138,6 +139,43 @@ sap.ui.define(
           models.createValidationModel(),
           "input",
         );
+      },
+
+      onFilterButtonPressed () {
+        if (this._oFilterDialog) {
+          this._oFilterDialog.open();
+        } else {
+          Fragment.load({
+            id: this.getView().getId(),
+            name: "com.raunak.products.view.fragments.FilterDialog",
+            controller: this
+          }).then(oDialog => {
+            this._oFilterDialog = oDialog;
+            this.getView().addDependent(oDialog);
+            oDialog.open();
+          })
+        }
+      },
+
+      onFiterDialogConfirm(oEvent) {
+        const aFilterItems = oEvent.getParameter("filterItems");
+        const sFilterString = oEvent.getParameter("filterString");
+
+        const aFilters = [];
+
+        aFilterItems.forEach(oFilterItem => {
+          const [sPath, sOperator, sValue1, sValue2] = oFilterItem.getKey().split('__');
+          aFilters.push(new Filter(sPath, sOperator, sValue1, sValue2));
+        })
+
+        this.getView().byId("idFilterToolbar").setVisible(true);
+        this.getView().byId("idFilterToolbarText").setText(sFilterString);
+        this.getView().byId("idProductList").getBinding("items").filter(aFilters);
+      },
+
+      onFilterReset(oEvent) {
+        this.getView().byId("idFilterToolbar").setVisible(false);
+        console.log(oEvent);
       },
 
       _validate: function () {

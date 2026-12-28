@@ -38,8 +38,20 @@
                                 icon="sap-icon://group-2"
                                 press="onGroupButtonPressed"
                             />
+                            <Button 
+                                icon="sap-icon://filter"
+                                press="onFilterButtonPressed"
+                            ></Button>
                         </Toolbar>
                     </headerToolbar>
+                    <infoToolbar>
+                        <Toolbar 
+                            id="idFilterToolbar"
+                            visible="false"
+                        >
+                            <Text id="idFilterToolbarText"></Text>
+                        </Toolbar>
+                    </infoToolbar>
                     <items>
                         <ObjectListItem
                             title="{product>Name}"

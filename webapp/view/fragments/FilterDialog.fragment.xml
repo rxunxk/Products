@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <ViewSettingsDialog confirm="onFiterDialogConfirm" reset="onFilterReset">
+        <filterItems>
+            <ViewSettingsFilterItem
+                key="Category"
+                text="{i18n>category}"
+            >
+                <items>
+                    <ViewSettingsItem key="Category__EQ__0" text="Food"></ViewSettingsItem>
+                    <ViewSettingsItem key="Category__EQ__1" text="Beverages"></ViewSettingsItem>
+                    <ViewSettingsItem key="Category__EQ__2" text="Electronics"></ViewSettingsItem>
+                </items>
+            </ViewSettingsFilterItem>
+            <ViewSettingsFilterItem key="Price" text="{i18n>price}">
+                <items>
+                    <ViewSettingsItem key="Price__LT__10" text="Less then 10"></ViewSettingsItem>
+                    <ViewSettingsItem key="Price__BT__10__50" text="Between 10 &amp; 50"></ViewSettingsItem>
+                    <ViewSettingsItem key="Price__GT__50" text="Greater than 50"></ViewSettingsItem>
+                </items>
+            </ViewSettingsFilterItem>
+        </filterItems>
+    </ViewSettingsDialog>
+</core:FragmentDefinition>
