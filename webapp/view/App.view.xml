@@ -21,6 +21,8 @@
                         path: 'product>/items',
                         groupHeaderFactory: '.formatter.formatGroupHeader'
                     }"
+                    growing="true"
+                    growingThreshold="3"
                 >
                     <headerToolbar>
                         <Toolbar>
