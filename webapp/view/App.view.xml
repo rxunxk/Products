@@ -19,7 +19,16 @@
                     delete="onPressDelete"
                     items="{
                         path: 'product>/items',
-                        groupHeaderFactory: '.formatter.formatGroupHeader'
+                        groupHeaderFactory: '.formatter.formatGroupHeader',
+                        filters: [{
+                            path: 'Inactive',
+                            operator: 'NE',
+                            value1: true
+                        }],
+                        sorter: [{
+                            path: 'Name',
+                            descending: false
+                        }]
                     }"
                     growing="true"
                     growingThreshold="3"
