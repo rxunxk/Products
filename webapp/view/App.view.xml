@@ -18,7 +18,7 @@
                     mode="Delete"
                     delete="onPressDelete"
                     items="{
-                        path: 'product>/items',
+                        path: '/Products',
                         groupHeaderFactory: '.formatter.formatGroupHeader'
                     }"
                     growing="true"
@@ -56,50 +56,45 @@
                     </infoToolbar>
                     <items>
                         <ObjectListItem
-                            title="{product>Name}"
+                            title="{Name}"
                             number="{
-                                parts:['product>Price', 'product>Currency'],
+                                parts:['Price', 'Currency'],
                                 type: 'sap.ui.model.type.Currency',
                                 formatOptions: {
                                     showMeasure: false
                                 } 
                             }"
-                            numberUnit="{product>Currency}"
-                            numberState="{= ${product>Price} > 20 ? 'Warning' : 'None'}"
+                            numberUnit="EUR"
+                            numberState="{= ${Price} > 20 ? 'Warning' : 'None'}"
                         >
                             <attributes>
                                 <ObjectAttribute
                                     title="{i18n>category}"
                                     text="{
-                                        path: 'product>Category',
+                                        path: 'Category',
                                         formatter: '.formatter.formatCategory'
                                     }"
                                 />
                                 <ObjectAttribute
                                     title="{i18n>releaseDate}"
                                     text="{
-                                        path:'product>ReleaseDate',
+                                        path:'ReleaseDate',
                                         type:'sap.ui.model.type.Date',
                                         formatOptions: {
-                                            source: { pattern: 'yyyy-MM-ddTHH:mm:ss:SSSX' },
                                             style: 'long'
                                         }
                                         
                                     }"
                                 />
-                                <ObjectAttribute
-                                    title="{i18n>dimension}"
-                                    text="{product>Height} x {product>Width} x {product>Depth} cm"
-                                />
                             </attributes>
                             <firstStatus>
                                 <ObjectStatus
                                     text="{
-                                        path: 'product>DiscontinuedDate',
+                                        path: 'DiscontinuedDate',
                                         formatter: '.formatter.formatAvailabilityText'
                                     }"
                                     state="{
-                                        path: 'product>DiscontinuedDate',
+                                        path: 'DiscontinuedDate',
                                         formatter: '.formatter.formatAvailabilityState'
                                     }"
                                 />
