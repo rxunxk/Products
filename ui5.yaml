@@ -18,3 +18,9 @@ server:
         debug: true
         extraExts: xml,json,properties
         path: webapp
+    - name: ui5-middleware-simpleproxy
+      afterMiddleware: compression
+      mountPath: /odata
+      configuration:
+        baseUri: https://services.odata.org
+        Access-Control-Allow-Origin: '*'
